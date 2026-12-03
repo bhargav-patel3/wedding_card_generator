@@ -1,0 +1,346 @@
+/* ============================================================
+   Floral Lotus Wedding Invite — Exact Reference Design Match
+   Canvas: 740 × 1050 px (A5 Portrait 148 × 210 mm)
+   ============================================================ */
+
+@import url('./tokens.css');
+
+/* Local @font-face rules are declared in index.html using ./fonts/... so they work on any GitHub Pages subpath */
+
+/* ── Card Canvas (740 × 1050 px) ──────────────────────────── */
+.lotus-card {
+  position: relative;
+  width: 740px;
+  height: 1050px;
+  min-width: 740px;
+  min-height: 1050px;
+  max-width: 740px;
+  max-height: 1050px;
+  background-color: #F6ECE0;
+  color: #7A4319;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Noto Serif Gujarati', 'Rasa', serif;
+  user-select: none;
+}
+
+.lotus-card.en {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+}
+
+/* ── Absolute Artwork Layers ──────────────────────────────── */
+.lotus-layer {
+  position: absolute;
+  pointer-events: none;
+}
+.lotus-layer-bg {
+  inset: 0;
+  z-index: 1;
+}
+.lotus-layer-lanterns {
+  top: 0;
+  left: 0;
+  width: 740px;
+  height: 420px;
+  z-index: 4;
+}
+.lotus-layer-left-lotus {
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+}
+.lotus-layer-right-lotus {
+  bottom: 0;
+  right: 0;
+  z-index: 3;
+}
+.lotus-layer-couple {
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+}
+
+/* ── Centered Content Flow Inside the Arch ────────────────── */
+.lotus-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 90px 128px 34px 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+}
+
+/* 1. Ganesha Line-Art Emblem */
+.lotus-ganesha-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+/* 2. Family Sub-header ("સપરિવાર સાથે," / "Together with their families,") */
+.lotus-with-family {
+  font-size: 20px;
+  font-weight: 600;
+  color: #7A4319;
+  margin: 0;
+  letter-spacing: 0.4px;
+}
+.lotus-card.en .lotus-with-family {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.6px;
+}
+
+/* 3. Guest Name Slot (blends cleanly with card aesthetic) */
+.lotus-guest-slot {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 22px;
+  border-bottom: 1.5px solid #C9973E;
+  border-top: 1px solid rgba(201, 151, 62, 0.35);
+  background: rgba(255, 252, 245, 0.72);
+  border-radius: 999px;
+  max-width: 92%;
+}
+.lotus-guest-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #9A5B25;
+}
+.lotus-guest-name {
+  font-size: 21px;
+  font-weight: 700;
+  color: #7A4319;
+  word-break: break-word;
+}
+
+/* 4. Couple Names Hero ("ચિ. ભાર્ગવ & ચિ. જીનલ") */
+.lotus-couple-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2px 0;
+}
+.lotus-person-name {
+  font-family: 'Rasa', 'Noto Serif Gujarati', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #7A4319;
+  line-height: 1.12;
+  letter-spacing: 0.5px;
+}
+.lotus-card.en .lotus-person-name {
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.lotus-ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  color: #7A4319;
+  line-height: 0.95;
+  margin: 2px 0;
+}
+.lotus-parents-compact {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #8E5629;
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+.lotus-card.en .lotus-parents-compact {
+  font-size: 14px;
+}
+
+/* 5. Invitation Sentence */
+.lotus-invite-msg {
+  font-size: 17.5px;
+  font-weight: 500;
+  color: #7A4319;
+  line-height: 1.5;
+  max-width: 440px;
+  margin: 2px 0;
+}
+.lotus-card.en .lotus-invite-msg {
+  font-size: 18px;
+}
+
+/* 6. Reception Title (same font size & style as Month) */
+.lotus-function-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #7A4319;
+  letter-spacing: 1.5px;
+  margin: 2px 0 0;
+  line-height: 1.25;
+}
+
+/* 7. Date & Time Block (EXACT Reference 3-Column Layout) */
+.lotus-date-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 450px;
+  margin: 2px 0;
+}
+.lotus-month {
+  font-size: 20px;
+  font-weight: 600;
+  color: #7A4319;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+.lotus-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 14px;
+}
+.lotus-date-wing {
+  flex: 1;
+  border-top: 1.5px solid #8D5524;
+  border-bottom: 1.5px solid #8D5524;
+  padding: 7px 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #7A4319;
+  text-align: center;
+  white-space: nowrap;
+}
+.lotus-card.en .lotus-date-wing {
+  font-size: 15px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.lotus-day-num {
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: #7A4319;
+  line-height: 0.95;
+  padding: 0 6px;
+}
+.lotus-year {
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #7A4319;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+
+/* 7. Function & Venue Block */
+.lotus-venue-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 430px;
+  gap: 2px;
+}
+.lotus-function-pill {
+  font-size: 14px;
+  font-weight: 700;
+  color: #8E5629;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.lotus-venue-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #7A4319;
+  margin-top: 1px;
+}
+.lotus-venue-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: #7A4319;
+  margin: 0;
+}
+.lotus-venue-address {
+  font-size: 15px;
+  font-weight: 500;
+  color: #7A4319;
+  line-height: 1.4;
+  margin: 0;
+}
+.lotus-hosts-line {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8E5629;
+  margin-top: 4px;
+}
+
+/* 8. Compact Interactive QR & Link Row (Map + Website) */
+.lotus-qr-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 2px 0;
+}
+.lotus-qr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 252, 246, 0.92);
+  border: 1.2px solid #D4AE74;
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-decoration: none;
+  color: #7A4319;
+  box-shadow: 0 2px 8px rgba(122, 67, 25, 0.08);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.lotus-qr-chip:hover {
+  transform: translateY(-1px);
+  border-color: #7A4319;
+}
+.lotus-qr-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  display: block;
+}
+.lotus-qr-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+.lotus-qr-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7A4319;
+}
+.lotus-qr-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9A5B25;
+}
+
+/* 9. Bottom Closing Blessing */
+.lotus-closing-msg {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #7A4319;
+  line-height: 1.45;
+  max-width: 390px;
+  margin: 0;
+}
+.lotus-card.en .lotus-closing-msg {
+  font-size: 15px;
+  font-style: italic;
+}

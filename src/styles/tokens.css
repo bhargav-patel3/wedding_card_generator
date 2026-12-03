@@ -1,0 +1,59 @@
+/* ============================================================
+   Design Tokens — Wedding Invitation (Kumkum, Gold & Ivory)
+   ============================================================ */
+
+:root {
+  /* Canvas Dimensions (736 × 1308 px | 9:16 Portrait) */
+  --canvas-w: 736px;
+  --canvas-h: 1308px;
+
+  /* Core Palette */
+  --red:    #B5202E;
+  --gold:   #A8761A;
+  --gold2:  #B07D1E;
+  --purple: #6B2A7A;
+  --violet: #7A3B86;
+
+  --bg-top:  #FDF8F0;
+  --bg-bot:  #F6E9E4;
+  --bg-base: #FBF3EA;
+
+  /* Font Stacks */
+  --font-gu: 'Noto Serif Gujarati', 'Rasa', serif;
+  --font-en: 'Cinzel', 'Cormorant Garamond', 'Playfair Display', serif;
+
+  /* Semantic Colour Tokens */
+  --color-bg-primary: #FBF3EA;
+  --color-text-primary: #6B2A7A;
+  --color-text-secondary: #B5202E;
+  --color-accent-gold-enhanced: #B07D1E;
+  --color-accent-gold-rich: #A8761A;
+  --color-accent-rose: #D6336C;
+  --color-border-subtle: rgba(168, 118, 26, 0.35);
+
+  /* Typography Family Tokens */
+  --typography-font-great-vibes: 'Great Vibes', cursive;
+  --typography-font-cormorant-garamond: 'Cormorant Garamond', serif;
+  --typography-font-playfair: 'Playfair Display', serif;
+  --typography-font-noto-gujarati: 'Noto Serif Gujarati', serif;
+  --typography-font-ams-darsh: 'AMSDarsh', 'Noto Serif Gujarati', serif;
+  --typography-font-mukta: 'Mukta Vaani', sans-serif;
+
+  /* Spacing Tokens */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Border Radius Tokens */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Shadow Tokens */
+  --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-gold: 0 6px 24px rgba(176, 125, 30, 0.22);
+  --shadow-emerald: 0 4px 16px rgba(78, 143, 58, 0.18);
+}

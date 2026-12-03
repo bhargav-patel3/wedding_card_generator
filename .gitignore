@@ -1,0 +1,42 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Playwright / Test / AI Tooling Artifacts
+.playwright-mcp/
+.claude/
+playwright-report/
+test-results/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Reference & Scratch Docs/Assets (not needed for GitHub Pages build)
+references/
+*.svg
+gujarati_decorations.css
+architecture.md
+design.md
+memory.md
+PRD.md
+README_DECORATIONS.md
+rules.md
+task.md
