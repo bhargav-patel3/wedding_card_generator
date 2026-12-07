@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+  <defs>
+    <linearGradient id="roseGoldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDF4F1;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F5E6E3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FDF4F1;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="roseKumkumGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7A1F2B;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B2038;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7A1F2B;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="roseEmeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1F5C45;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2E7D32;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1F5C45;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="roseGoldAccentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B8892D;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B8892D;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Rose Pattern -->
+    <g id="rosePattern">
+      <ellipse cx="0" cy="-25" rx="15" ry="35" fill="url(#roseGoldGradient)" />
+      <ellipse cx="0" cy="-25" rx="8" ry="22" fill="#FFB6C1" opacity="0.7" />
+      <circle cx="0" cy="-25" r="5" fill="#7A1F2B" />
+      <circle cx="0" cy="-25" r="3" fill="#F4C430" />
+      <path d="M-15,5 Q0,-15 15,5" stroke="#7A1F2B" stroke-width="2" fill="none" />
+      <path d="M-10,-5 Q0,5 10,-5" stroke="#7A1F2B" stroke-width="2" fill="none" />
+      <circle cx="-12" cy="3" r="2" fill="#F4C430" />
+      <circle cx="12" cy="3" r="2" fill="#F4C430" />
+    </g>
+
+    <!-- Kumkum Center -->
+    <g id="kumkumCenter">
+      <circle cx="0" cy="0" r="12" fill="url(#roseKumkumGradient)" />
+      <circle cx="0" cy="0" r="8" fill="url(#bgGradient)" stroke="url(#roseGoldAccentGradient)" stroke-width="2" />
+      <circle cx="0" cy="0" r="5" fill="#F4C430" />
+    </g>
+
+    <!-- Vine Pattern -->
+    <g id="vinePattern">
+      <path d="M0,0 C30,20 60,0 C90,20 120,0" stroke="url(#roseGoldAccentGradient)" stroke-width="3" fill="none" />
+      <path d="M0,30 C30,50 60,30 C90,50 120,30" stroke="url(#roseGoldAccentGradient)" stroke-width="2" fill="none" />
+      <circle cx="30" cy="15" r="4" fill="#F4C430" />
+      <circle cx="90" cy="15" r="4" fill="#F4C430" />
+      <circle cx="0" cy="-15" r="3" fill="#7A1F2B" />
+      <circle cx="60" cy="-15" r="3" fill="#7A1F2B" />
+    </g>
+  </defs>
+
+  <!-- Top-Left Corner -->
+  <g transform="translate(20, 20)">
+    <use href="#rosePattern" x="0" y="0" transform="scale(1.2)" />
+    <circle cx="-40" cy="-40" r="6" fill="#7A1F2B" />
+  </g>
+
+  <!-- Top-Right Corner -->
+  <g transform="translate(130, 20)">
+    <use href="#rosePattern" x="0" y="0" transform="scale(1.2) rotate(180)" />
+    <circle cx="40" cy="-40" r="6" fill="#7A1F2B" />
+  </g>
+
+  <!-- Bottom-Left Corner -->
+  <g transform="translate(20, 130)">
+    <use href="#rosePattern" x="0" y="0" transform="scale(1.2) rotate(90)" />
+    <circle cx="-40" cy="40" r="6" fill="#7A1F2B" />
+  </g>
+
+  <!-- Bottom-Right Corner -->
+  <g transform="translate(130, 130)">
+    <use href="#rosePattern" x="0" y="0" transform="scale(1.2) rotate(270)" />
+    <circle cx="40" cy="40" r="6" fill="#7A1F2B" />
+  </g>
+
+  <!-- Center Kumkum Ornament -->
+  <g transform="translate(75, 75)">
+    <use href="#kumkumCenter" x="0" y="0" />
+  </g>
+
+  <!-- Vine connections -->
+  <g transform="translate(75, 75)">
+    <use href="#vinePattern" x="0" y="0" />
+  </g>
+</svg>
