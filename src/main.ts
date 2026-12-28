@@ -1,14 +1,15 @@
-import { weddingConfig } from './config/wedding-details.config';
-import { prepareCardData, generateInvitationPdf, type CardLanguage } from './pdf/card-renderer';
+import { weddingConfig, invitationDetails, type Side, type CardLanguage } from './config/wedding-details.config';
+import { prepareCardData, generateInvitationPdf } from './pdf/card-renderer';
 
 // Application State
 let currentLang: CardLanguage = 'gu';
 let guestName: string = '';
-let currentPdfBlob: Blob | null = null;
-let currentPdfFileName: string = '';
-let isGeneratingPdf = false;
+let currentSide: Side = 'groom';
+let renderId = 0;
+let pendingPdf: ReturnType<typeof generateInvitationPdf> | undefined;
 
 // DOM Elements
+const screenSide = document.getElementById('screen-side')!;
 const screenLanguage = document.getElementById('screen-language')!;
 const screenName = document.getElementById('screen-name')!;
 const screenPreview = document.getElementById('screen-preview')!;
@@ -28,8 +29,8 @@ const tabBtn1 = document.getElementById('tab-page-1')!;
 const tabBtn2 = document.getElementById('tab-page-2')!;
 const tabBtnAll = document.getElementById('tab-page-all')!;
 
-const btnWhatsappShare = document.getElementById('btn-whatsapp-share')!;
-const btnDownloadPdf = document.getElementById('btn-download-pdf')!;
+const btnWhatsappShare = document.querySelector<HTMLButtonElement>('#btn-whatsapp-share')!;
+const btnDownloadPdf = document.querySelector<HTMLButtonElement>('#btn-download-pdf')!;
 const btnEditName = document.getElementById('btn-edit-name')!;
 const btnPrintCard = document.getElementById('btn-print-card')!;
 const btnMakeAnother = document.getElementById('btn-make-another')!;
@@ -74,12 +75,18 @@ function showToast(message: string, duration = 3500) {
   }, duration);
 }
 
-function setScreen(screen: 'language' | 'name' | 'preview') {
+function setScreen(screen: 'side' | 'language' | 'name' | 'preview') {
+  screenSide.classList.toggle('active', screen === 'side');
+  headerLangSwitch.hidden = screen === 'side' || screen === 'language';
+  document.querySelector('.brand-title')!.textContent = invitationDetails(screen === 'side' ? 'groom' : currentSide, 'en').title;
   screenLanguage.classList.remove('active');
   screenName.classList.remove('active');
   screenPreview.classList.remove('active');
 
   if (screen === 'language') {
+    const details = invitationDetails(currentSide, 'gu');
+    screenLanguage.querySelector('.hero-title')!.textContent = details.title;
+    screenLanguage.querySelector('.hero-date')!.textContent = details.date + ' • ' + details.venueName;
     screenLanguage.classList.add('active');
   } else if (screen === 'name') {
     screenName.classList.add('active');
@@ -94,7 +101,7 @@ function setScreen(screen: 'language' | 'name' | 'preview') {
 function updateNameScreenStrings() {
   const isGu = currentLang === 'gu';
   backLangLabel.textContent = isGu ? 'પાછા / Back' : 'Back / પાછા';
-  stepCounterText.textContent = isGu ? 'પગલું ૨/૩' : 'Step 2 of 3';
+  stepCounterText.textContent = isGu ? 'પગલું ૩/૩' : 'Step 3 of 3';
   nameScreenTitle.textContent = isGu ? 'આમંત્રિત મહેમાનનું નામ' : "Invited Guest's Name";
   nameScreenSubtitle.textContent = isGu 
     ? 'કંકોત્રી પર છાપવા માટે મહેમાન અથવા પરિવારનું નામ લખો'
@@ -138,13 +145,15 @@ function updatePreviewScreenStrings() {
 }
 
 async function renderCardPreview() {
+  const id = ++renderId;
   previewStage.innerHTML = '<div style="padding: 40px; color: #7A1F2B; font-weight: 700;"><span class="spinner"></span> કંકોત્રી તૈયાર થઈ રહી છે...</div>';
 
   try {
-    const cardData = await prepareCardData({
-      lang: currentLang,
-      guestName,
-    });
+    pendingPdf = undefined;
+    btnDownloadPdf.disabled = btnWhatsappShare.disabled = true;
+    const options = { lang: currentLang, side: currentSide, guestName };
+    const cardData = await prepareCardData(options);
+    if (id !== renderId) return;
 
     // Populate preview stage (1-page card)
     previewStage.innerHTML = `
@@ -158,52 +167,26 @@ async function renderCardPreview() {
       <div id="pdf-render-page-1">${cardData.page1Html}</div>
     `;
 
-    currentPdfFileName = weddingConfig.getFileName(guestName);
-    pdfFilenameDisplay.textContent = `📄 ${currentPdfFileName}`;
-
-    // Generate PDF in background so share and download are instant
-    generatePdfInBackground();
+    pdfFilenameDisplay.textContent = '📄 ' + weddingConfig.getFileName(currentSide, guestName);
+    pendingPdf = generateInvitationPdf(offscreenTarget.firstElementChild as HTMLElement, options);
+    await pendingPdf;
+    if (id === renderId) btnDownloadPdf.disabled = btnWhatsappShare.disabled = false;
   } catch (err) {
+    if (id !== renderId) return;
     console.error('Error rendering card preview:', err);
     previewStage.innerHTML = '<p style="color: red;">Error preparing card. Please try again.</p>';
   }
 }
 
-async function generatePdfInBackground() {
-  if (isGeneratingPdf) return;
-  isGeneratingPdf = true;
-
-  try {
-    const p1El = document.getElementById('pdf-render-page-1') as HTMLElement;
-
-    if (p1El) {
-      const result = await generateInvitationPdf(p1El, {
-        lang: currentLang,
-        guestName,
-      });
-      currentPdfBlob = result.blob;
-      currentPdfFileName = result.fileName;
-    }
-  } catch (e) {
-    console.error('Background PDF generation error:', e);
-  } finally {
-    isGeneratingPdf = false;
-  }
-}
-
 async function handleDownloadPdf() {
   const btn = btnDownloadPdf;
-  const originalHtml = btn.innerHTML;
+  const originalChildren = Array.from(btn.childNodes);
   btn.innerHTML = `<span class="spinner"></span> <span>${currentLang === 'gu' ? 'તૈયાર થાય છે...' : 'Preparing...'}</span>`;
   btn.style.pointerEvents = 'none';
 
   try {
-    if (!currentPdfBlob) {
-      const p1El = document.getElementById('pdf-render-page-1') as HTMLElement;
-      const result = await generateInvitationPdf(p1El, { lang: currentLang, guestName });
-      currentPdfBlob = result.blob;
-      currentPdfFileName = result.fileName;
-    }
+    if (!pendingPdf) return;
+    const { blob: currentPdfBlob, fileName: currentPdfFileName } = await pendingPdf;
 
     const downloadUrl = URL.createObjectURL(currentPdfBlob);
     const link = document.createElement('a');
@@ -218,32 +201,33 @@ async function handleDownloadPdf() {
     console.error('Download error:', err);
     showToast(currentLang === 'gu' ? 'ડાઉનલોડમાં ક્ષતિ આવી.' : 'Download failed. Please try again.');
   } finally {
-    btn.innerHTML = originalHtml;
+    btn.replaceChildren(...originalChildren);
     btn.style.pointerEvents = 'auto';
   }
 }
 
 async function handleWhatsappShare() {
   const btn = btnWhatsappShare;
-  const originalHtml = btn.innerHTML;
+  const originalChildren = Array.from(btn.childNodes);
   btn.innerHTML = `<span class="spinner"></span> <span>${currentLang === 'gu' ? 'શેર થાય છે...' : 'Sharing...'}</span>`;
   btn.style.pointerEvents = 'none';
 
   try {
-    if (!currentPdfBlob) {
-      const p1El = document.getElementById('pdf-render-page-1') as HTMLElement;
-      const result = await generateInvitationPdf(p1El, { lang: currentLang, guestName });
-      currentPdfBlob = result.blob;
-      currentPdfFileName = result.fileName;
-    }
+    if (!pendingPdf) return;
+    const { blob: currentPdfBlob, fileName: currentPdfFileName } = await pendingPdf;
 
     const fileName = currentPdfFileName;
     const file = new File([currentPdfBlob], fileName, { type: 'application/pdf' });
-    const websiteUrl = weddingConfig.details[currentLang].websiteUrl;
-    
-    const shareText = currentLang === 'gu'
-      ? `સ્નેહીજન, ચિ. ભાર્ગવ અને ચિ. જીનલના શુભ લગ્ન પ્રસંગ (ભોજન સમારંભ) નું હાર્દિક નિમંત્રણ કંકોત્રી.\nતારીખ: ૦૯-૦૨-૨૦૨૭, અવસર પાર્ટી પ્લોટ, વિજાપુર.\nવેબસાઇટ: ${websiteUrl}`
-      : `Warm wedding invitation of Chi. Bhargav & Chi. Jinal (Reception).\nDate: 09-02-2027 at Avasar Party Plot, Vijapur.\nWebsite: ${websiteUrl}`;
+    const details = invitationDetails(currentSide, currentLang);
+    const shareText = [
+      currentLang === 'gu'
+        ? `${details.title}ના લગ્ન નિમિત્તે ભોજન સમારંભમાં હાર્દિક નિમંત્રણ છે.`
+        : `You are warmly invited to the wedding reception of ${details.title}.`,
+      `${details.date} · ${details.time}`,
+      [details.venueName, details.venueAddress].filter(Boolean).join(', '),
+      details.mapLink,
+      details.websiteUrl,
+    ].join('\n');
 
     // Test if device supports sharing PDF files directly via Web Share API
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -285,7 +269,7 @@ async function handleWhatsappShare() {
     console.error('WhatsApp share error:', err);
     showToast(currentLang === 'gu' ? 'શેર કરવામાં મુશ્કેલી આવી.' : 'Share action failed.');
   } finally {
-    btn.innerHTML = originalHtml;
+    btn.replaceChildren(...originalChildren);
     btn.style.pointerEvents = 'auto';
   }
 }
@@ -295,7 +279,18 @@ function handlePrint() {
 }
 
 // Event Listeners
-document.querySelectorAll('.lang-btn').forEach((btn) => {
+document.querySelectorAll<HTMLElement>('[data-side]').forEach((button) => {
+  const side = button.dataset.side as Side;
+  const details = invitationDetails(side, 'en');
+  button.querySelector('.lang-btn-sub')!.textContent = `${details.first.name} · ${details.date}`;
+  button.addEventListener('click', () => {
+    currentSide = side;
+    setScreen('language');
+  });
+});
+document.getElementById('btn-back-to-side')!.addEventListener('click', () => setScreen('side'));
+
+document.querySelectorAll('[data-lang]').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     const target = (e.currentTarget as HTMLElement).dataset.lang as CardLanguage;
     currentLang = target;
@@ -353,9 +348,9 @@ btnEditName.addEventListener('click', () => {
 btnMakeAnother.addEventListener('click', () => {
   guestNameInput.value = '';
   guestName = '';
-  currentPdfBlob = null;
-  setScreen('name');
+  pendingPdf = undefined;
+  setScreen('side');
 });
 
 // Initialize on Load
-setScreen('language');
+setScreen('side');

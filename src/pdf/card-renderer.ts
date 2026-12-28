@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { weddingConfig, type WeddingDetailsLanguage } from '../config/wedding-details.config';
+import { weddingConfig, invitationDetails, type CardLanguage, type Side } from '../config/wedding-details.config';
 import {
   damaskArchBgSvg,
   hangingLanternsSvg,
@@ -11,9 +11,8 @@ import {
   bottomLeftCoupleSvg,
 } from '../assets/lotus-ornaments';
 
-export type CardLanguage = 'en' | 'gu';
-
 export interface CardRenderOptions {
+  side: Side;
   lang: CardLanguage;
   guestName: string;
 }
@@ -26,7 +25,7 @@ export interface GeneratedCardData {
 
 export async function prepareCardData(options: CardRenderOptions): Promise<GeneratedCardData> {
   const { lang, guestName } = options;
-  const details: WeddingDetailsLanguage = weddingConfig.details[lang];
+  const details = invitationDetails(options.side, lang);
   const isGu = lang === 'gu';
 
   /* High-contrast QR codes matching the warm bronze-brown palette */
@@ -41,23 +40,12 @@ export async function prepareCardData(options: CardRenderOptions): Promise<Gener
     color: { dark: '#7A4319', light: '#FFFCF6' },
   });
 
-  const displayGuestName = guestName.trim() || (isGu ? 'શ્રી સ્નેહીજન' : 'Respected Guest');
+  const displayGuestName = guestName.trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;') || (isGu ? 'શ્રી સ્નેહીજન' : 'Respected Guest');
 
-  const stripTitle = (name: string) => name.replace(/^(ચિ\.|Chi\.)\s*/i, '').trim();
-  const firstName = stripTitle(details.groomFirst ? details.groom.name : details.bride.name);
-  const secondName = stripTitle(details.groomFirst ? details.bride.name : details.groom.name);
-
-  const monthText = isGu ? 'ફેબ્રુઆરી' : 'FEBRUARY';
-  const dayNameText = isGu ? 'મંગળવાર' : 'TUESDAY';
-  const dayNumText = isGu ? '૦૯' : '09';
-  const timeText = details.functionTime;
-  const yearText = isGu ? '૨૦૨૭' : '2027';
+  const { first, second } = details;
 
   const withFamilyText = isGu ? '॥ શ્રી ગણેશાય નમઃ ॥' : '॥ Shree Ganeshaya Namah ॥';
   const venueLabelText = isGu ? 'સ્થળ:' : 'Venue:';
-  const parentsCompactText = isGu
-    ? `(${details.groom.parents} તથા ${details.bride.parents})`
-    : `(${details.groom.parents} & ${details.bride.parents})`;
 
   const page1Html = `
     <div class="lotus-card ${lang}" data-page="1">
@@ -92,36 +80,44 @@ export async function prepareCardData(options: CardRenderOptions): Promise<Gener
         </div>
 
         <!-- 4. Couple Names Hero -->
-        <div class="lotus-couple-block">
-          <div class="lotus-person-name">${firstName}</div>
-          <div class="lotus-ampersand">&amp;</div>
-          <div class="lotus-person-name">${secondName}</div>
-          <p class="lotus-parents-compact">${parentsCompactText}</p>
+        <div class="lotus-family-intro">
+          ${details.invitationIntro}<br>
+          <strong>${first.nativePlace}</strong><br>
+          ${first.parents}
         </div>
+        <div class="lotus-couple-block">
+          <div class="lotus-person-name">${first.name}</div>
+          <div class="lotus-wedding-label">${isGu ? 'ના શુભ લગ્ન' : 'Weds'}</div>
+          <div class="lotus-person-name">${second.name}</div>
+        </div>
+        <p class="lotus-parents-compact">${second.parents}</p>
 
         <!-- 5. Invitation Line -->
         <p class="lotus-invite-msg">${details.invitationMessage}</p>
 
-        <!-- 6. Reception Title (above Date, same font size as Month) -->
-        <div class="lotus-function-title">${isGu ? details.functionTitle : details.functionTitle.toUpperCase()}</div>
-
-        <!-- 7. Date & Time Block (Month / Day | Date | Time / Year) -->
+        <!-- Reception -->
+        <div class="lotus-function-title">${details.functionTitle.toUpperCase()}</div>
         <div class="lotus-date-section">
-          <div class="lotus-month">${monthText}</div>
+          <div class="lotus-month">${details.month.toUpperCase()}</div>
           <div class="lotus-date-row">
-            <div class="lotus-date-wing">${dayNameText}</div>
-            <div class="lotus-day-num">${dayNumText}</div>
-            <div class="lotus-date-wing">${timeText}</div>
+            <div class="lotus-date-wing">${details.weekday.toUpperCase()}</div>
+            <div class="lotus-day-num">${details.day}</div>
+            <div class="lotus-date-wing">${details.time}</div>
           </div>
-          <div class="lotus-year">${yearText}</div>
+          <div class="lotus-year">${details.year}</div>
         </div>
 
         <!-- 8. Venue & Hosts -->
         <div class="lotus-venue-block">
           <span class="lotus-venue-label">${venueLabelText}</span>
           <h3 class="lotus-venue-name">${details.venueName}</h3>
-          <p class="lotus-venue-address">${details.venueAddress}</p>
-          <p class="lotus-hosts-line">${isGu ? 'નિમંત્રક' : 'Hosts'}: ${details.hosts.name} • ${isGu ? 'મો.' : 'Mo.'} ${details.hosts.phone}</p>
+          ${details.venueAddress ? `<p class="lotus-venue-address">${details.venueAddress}</p>` : ''}
+          <div class="lotus-hosts-line">
+            <strong>${isGu ? 'નિમંત્રક' : 'Hosts'}</strong>
+            <div>${first.mother}</div>
+            <div>${first.father}</div>
+            ${details.phone ? `<div>${details.phone}</div>` : ''}
+          </div>
         </div>
 
         <!-- 8. Interactive Map & Website QR Chips -->
@@ -155,10 +151,10 @@ export async function prepareCardData(options: CardRenderOptions): Promise<Gener
 export async function generateInvitationPdf(
   cardElement: HTMLElement,
   options: CardRenderOptions,
-): Promise<{ blob: Blob; fileName: string; pdfUrl: string }> {
+): Promise<{ blob: Blob; fileName: string }> {
   const { lang, guestName } = options;
-  const details = weddingConfig.details[lang];
-  const fileName = weddingConfig.getFileName(guestName);
+  const details = invitationDetails(options.side, lang);
+  const fileName = weddingConfig.getFileName(options.side, guestName);
 
   await document.fonts.ready;
   await new Promise((r) => setTimeout(r, 250));
@@ -211,6 +207,5 @@ export async function generateInvitationPdf(
   addLink('.lotus-qr-chip.web-theme', details.websiteUrl);
 
   const blob = pdf.output('blob');
-  const pdfUrl = URL.createObjectURL(blob);
-  return { blob, fileName, pdfUrl };
+  return { blob, fileName };
 }

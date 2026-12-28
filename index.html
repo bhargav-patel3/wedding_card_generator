@@ -69,12 +69,39 @@
   <!-- Main Application Body -->
   <main class="app-main">
     
-    <!-- SCREEN 1: Language Selection -->
-    <section id="screen-language" class="screen screen-1 active">
+    <section id="screen-side" class="screen screen-1 active">
       <div class="panel-card">
         <div class="hero-emblem">ॐ</div>
-        <h2 class="hero-title">ચિ. ભાર્ગવ અને ચિ. જીનલ</h2>
-        <p class="hero-date">મંગળવાર, ૦૯ ફેબ્રુઆરી ૨૦૨૭ • વિજાપુર</p>
+        <h2 class="hero-title">કંકોત્રી કોના તરફથી છે?</h2>
+        <p class="screen-prompt">Who is inviting the guests?</p>
+        <div class="language-options">
+          <button class="lang-btn" data-side="groom">
+            <div>
+              <div class="lang-btn-name">Groom’s side · વર પક્ષ</div>
+              <div class="lang-btn-sub"></div>
+            </div>
+            <span class="lang-btn-arrow">→</span>
+          </button>
+          <button class="lang-btn" data-side="bride">
+            <div>
+              <div class="lang-btn-name">Bride’s side · કન્યા પક્ષ</div>
+              <div class="lang-btn-sub"></div>
+            </div>
+            <span class="lang-btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-language" class="screen screen-1">
+      <div class="panel-card">
+        <div class="step-nav">
+          <button id="btn-back-to-side" class="btn-text-back">← પાછા / Back</button>
+          <span class="step-pill">પગલું ૨/૩ • Step 2/3</span>
+        </div>
+        <div class="hero-emblem">ॐ</div>
+        <h2 class="hero-title"></h2>
+        <p class="hero-date"></p>
         <p class="screen-prompt">કંકોત્રીની ભાષા પસંદ કરો / Choose Card Language</p>
 
         <div class="language-options">
@@ -97,12 +124,12 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: Name Input -->
+    <!-- SCREEN 3: Name Input -->
     <section id="screen-name" class="screen screen-2">
       <div class="panel-card">
         <div class="step-nav">
           <button id="btn-back-to-lang" class="btn-text-back">← <span id="back-lang-label">પાછા / Back</span></button>
-          <span class="step-pill" id="step-counter-text">પગલું ૨/૩ • Step 2/3</span>
+          <span class="step-pill" id="step-counter-text">પગલું ૩/૩ • Step 3/3</span>
         </div>
 
         <h2 class="form-heading" id="name-screen-title">આમંત્રિત મહેમાનનું નામ</h2>
@@ -134,7 +161,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 3: PREVIEW FIRST & ACTIONS -->
+    <!-- Invitation preview and actions -->
     <section id="screen-preview" class="screen screen-3">
       <div class="preview-header-bar">
         <div class="preview-title-wrap">
