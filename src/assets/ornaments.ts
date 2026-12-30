@@ -59,30 +59,30 @@ export const shubhVivahLotusTitleSvg = `
 
 // 2. Sacred Havan Fire Couple (Gemini AI Generated PNG)
 export const coupleFireHavanSvg = `
-<img src="/images/couple-havan.png" alt="Sacred Hast Melap" class="couple-havan-art" style="width:175px;height:171px;object-fit:contain;display:block;" />
+<img src="./images/couple-havan.webp" alt="Sacred Hast Melap" class="couple-havan-art" style="width:175px;height:171px;object-fit:contain;display:block;" />
 `;
 
 // 3. Mirrored Baraat Procession (Gemini AI Generated PNG)
 export const baraatProcessionSvg = (flip = false) => `
-<img src="/images/baraat-${flip ? 'right' : 'left'}.png" alt="Baraat Procession" class="baraat-svg ${flip ? 'right' : 'left'}" style="width:130px;height:113px;object-fit:contain;display:block;" />
+<img src="./images/baraat-${flip ? 'right' : 'left'}.webp" alt="Baraat Procession" class="baraat-svg ${flip ? 'right' : 'left'}" style="width:130px;height:113px;object-fit:contain;display:block;" />
 `;
 
 // 4. Top-Left: Cascading Pink-Magenta Bougainvillea Garland (Gemini AI Generated PNG)
 export const flowersTopLeftSvg = `
-<img src="/images/flowers-top-left.png" alt="Bougainvillea Flowers" class="bougainvillea-garland" style="width:205px;height:202px;object-fit:contain;display:block;" />
+<img src="./images/flowers-top-left.webp" alt="Bougainvillea Flowers" class="bougainvillea-garland" style="width:205px;height:202px;object-fit:contain;display:block;" />
 `;
 
 // 5. Top-Right: Cascading Yellow Amaltas Blossoms (Gemini AI Generated PNG)
 export const flowersTopRightSvg = `
-<img src="/images/flowers-top-right.png" alt="Amaltas Flowers" class="amaltas-garland" style="width:205px;height:218px;object-fit:contain;display:block;" />
+<img src="./images/flowers-top-right.webp" alt="Amaltas Flowers" class="amaltas-garland" style="width:205px;height:218px;object-fit:contain;display:block;" />
 `;
 
 // 6. Bottom-Left: Peacock on White Classical Stone Balustrade + Pink Orchids (Gemini AI Generated PNG)
 export const peacockBalustradeBottomLeftSvg = `
-<img src="/images/peacock-balustrade.png" alt="Peacock on Balustrade" class="peacock-balustrade-art" style="width:210px;height:279px;object-fit:contain;display:block;" />
+<img src="./images/peacock-balustrade.webp" alt="Peacock on Balustrade" class="peacock-balustrade-art" style="width:210px;height:279px;object-fit:contain;display:block;" />
 `;
 
 // 7. Bottom-Right: Matching Watercolor Bougainvillea Corner Spray (cohesive with top-left)
 export const coupleBotanicalBottomRightSvg = `
-<img src="/images/flowers-top-left.png" alt="Floral Corner" class="couple-plants-art" style="width:190px;height:187px;object-fit:contain;display:block;transform:rotate(180deg);" />
+<img src="./images/flowers-top-left.webp" alt="Floral Corner" class="couple-plants-art" style="width:190px;height:187px;object-fit:contain;display:block;transform:rotate(180deg);" />
 `;

@@ -91,19 +91,19 @@ export const hangingLanternsSvg = `
 
 // 3. Ganesha Emblem (User-uploaded transparent PNG, slightly larger to fill arch top)
 export const ganeshaLineArtSvg = `
-<img src="./images/ganesha-lotus.png" alt="Shree Ganesha" class="lotus-ganesha-img" style="width:112px;height:128px;object-fit:contain;display:block;" />
+<img src="./images/ganesha-lotus.webp" alt="Shree Ganesha" class="lotus-ganesha-img" style="width:112px;height:128px;object-fit:contain;display:block;" />
 `;
 
 // 4. Left & Right Side Pink Lotus + Calla Lilies (User-uploaded transparent PNGs)
 export const leftLotusStemsSvg = `
-<img src="./images/lotus-left.png" alt="Left Lotus Flowers" class="lotus-left-img" style="width:195px;height:621px;object-fit:contain;display:block;" />
+<img src="./images/lotus-left.webp" alt="Left Lotus Flowers" class="lotus-left-img" style="width:195px;height:621px;object-fit:contain;display:block;" />
 `;
 
 export const rightLotusCallaSvg = `
-<img src="./images/lotus-right.png" alt="Right Lotus Flowers" class="lotus-right-img" style="width:196px;height:621px;object-fit:contain;display:block;" />
+<img src="./images/lotus-right.webp" alt="Right Lotus Flowers" class="lotus-right-img" style="width:196px;height:621px;object-fit:contain;display:block;" />
 `;
 
 // 5. Bottom-Left Romantic Couple (User-uploaded transparent PNG)
 export const bottomLeftCoupleSvg = `
-<img src="./images/couple-lotus.png" alt="Bride and Groom" class="lotus-couple-img" style="width:190px;height:330px;object-fit:contain;display:block;" />
+<img src="./images/couple-lotus.webp" alt="Bride and Groom" class="lotus-couple-img" style="width:190px;height:330px;object-fit:contain;display:block;" />
 `;
